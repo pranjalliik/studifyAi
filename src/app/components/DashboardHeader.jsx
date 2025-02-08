@@ -11,7 +11,7 @@ import {
   import { useState, useEffect } from 'react';
   import { useMediaQuery } from 'react-responsive';
   import { Menu } from 'lucide-react';
-  import { LayoutDashboard ,Shield , UserCircle } from 'lucide-react'
+  import { LayoutDashboard ,Shield , UserCircle , FilePlus } from 'lucide-react'
   import { usePathname } from 'next/navigation';
   import { useRouter } from 'next/navigation'
 
@@ -63,16 +63,19 @@ return (
   <PopoverTrigger><Menu/></PopoverTrigger>
   <PopoverContent className='w-64 p-0'>
   
-   { <div className="flex p-4  border-b shadow-md hover:bg-slate-200">
+   {pathname !== '/dashboard' &&  <div className="flex p-4  border-b shadow-md hover:bg-slate-200">
         <LayoutDashboard/>
         <div className='ml-4 ' ><Link href='/dashboard' className='text-black'>Dashboard</Link></div>
     </div> }
    { pathname === '/dashboard' &&  <div className="flex p-4  border-b shadow-md hover:bg-slate-200">
+        <FilePlus/>
+        <div className='ml-4 ' onClick={()=>router.push('/create')} >Create</div>
+    </div> }
+  
+    { pathname === '/dashboard' &&  <div className="flex p-4  border-b shadow-md hover:bg-slate-200">
         <UserCircle/>
         <div className='ml-4 ' onClick={()=>router.push('')} >Profile</div>
     </div> }
-  
-
 </PopoverContent>
 </Popover>
 }
