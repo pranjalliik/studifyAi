@@ -25,7 +25,7 @@
     "inngest": "^3.25.1",
     "lucide-react": "^0.456.0",
     "neon-serverless": "^0.5.3",
-    "next": "15.0.3",
+    "next": "15.0.7",
     "normalize.css": "^8.0.1",
     "react": "^18.2.0",
     "react-card-flip": "^1.2.3",
