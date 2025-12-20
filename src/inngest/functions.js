@@ -28,7 +28,7 @@ export const createUser = inngest.createFunction(
     const {user} = event.data
     
     const result = await step.run('check and add user',async()=>{
-      const response = await checkAndAddUser( user?.primaryEmailAddress.emailAddress, user?.fullName, false);
+      const response = await checkAndAddUser( user?.primaryEmailAddress.emailAddress, user?.fullName || 'name', false);
       console.log(response);
   
     })
