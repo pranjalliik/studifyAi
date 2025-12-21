@@ -23,7 +23,7 @@ function CourseCard({course}) {
     <div className = 'shadow-lg p-18 p-4 rounded-lg border'>
         <div className='flex justify-between '>
          <Image src={book} className='h-16 w-16 ' alt='course'></Image>
-         <span className='hidden md:block lg:block xl:block'>12/12/23</span>
+         <span className='hidden md:block lg:block xl:block'>12/12/25</span>
         </div>
         <div className='font-bold'>{course.topic}</div>
         { isDesktopOrLaptop && <p className='text-xs w-64 text-gray-700 mt-2  line-clamp-2 '>{course?.courselayout?.courseSummary
