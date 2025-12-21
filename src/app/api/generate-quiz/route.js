@@ -12,8 +12,26 @@ export async function POST(req) {
     
 
 
-    const PROMPT = 'Generate Quiz on topic: ' + chapterStr +' with Question and Options along with correct answer in JSON format'
-    console.log(PROMPT)
+    const PROMPT = `Generate Quiz on topic: ${chapterStr} with Question and Options along with correct answer in JSON format
+    
+    in this format:
+  {
+   quizTitle: "quiz title",
+   questions: [
+   {
+   question: "question",
+   options: ["option1", "option2", "option3", "option4"],
+   correctAnswer: "correctAnswer"
+   },
+
+   {
+   question: "question",
+   options: ["option1", "option2", "option3", "option4"],
+   correctAnswer: "correctAnswer"
+   }
+   ]
+  }
+    `
 
   await inngest.send({
     name : 'quiz.generate' ,

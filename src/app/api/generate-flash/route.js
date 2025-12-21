@@ -12,8 +12,18 @@ export async function POST(req) {
     
 
 
-    const PROMPT = 'Generate the flashcard on topic: ' + chapterStr +' in JSON format with front back content, Maximum 15'
-    console.log(PROMPT)
+    const PROMPT = `Generate the flashcard on topic: ${chapterStr} in JSON format with front back content, Maximum 7
+    in this format:
+    [{
+    front: "front of the flashcard",
+    back: "back of the flashcard"
+    },
+    {
+    front: "front of the flashcard",
+    back: "back of the flashcard"
+    }
+    ]
+    `
 
   await inngest.send({
     name : 'flash.generate' ,
